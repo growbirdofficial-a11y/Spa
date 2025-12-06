@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Serenity Sanctuary – Luxury Spa & Wellness India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root { 
+            --primary:#4A5D4F; 
+            --primary-dark:#2F3E33;
+            --accent:#C5A059; 
+            --accent-hover:#D4B06A; 
+            --bg-body:#F9F8F4; 
+        }
+        *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+        body{font-family:'Montserrat',sans-serif;background:var(--bg-body);color:#2C3630;overflow-x:hidden;}
+        h1,h2{font-family:'Cormorant Garamond',serif;color:var(--primary-dark);}
+
+        /* Navigation */
+        nav { position:fixed; width:100%; padding:28px 6%; display:flex; justify-content:space-between; align-items:center; z-index:1000; transition:all .5s; }
+        nav.scrolled { background:rgba(255,255,255,0.96); backdrop-filter:blur(20px); padding:18px 6%; box-shadow:0 8px 32px rgba(0,0,0,.06); }
+        .logo { font-size:2.3rem; font-weight:700; color:white; display:flex; gap:12px; align-items:center; }
+        .logo i { color:var(--accent); }
+        nav.scrolled .logo { color:var(--primary-dark); }
+        .nav-links a { color:white; text-decoration:none; font-size:0.88rem; text-transform:uppercase; letter-spacing:1.8px; margin:0 20px; transition:0.3s; }
+        nav.scrolled .nav-links a { color:#2C3630; }
+        .nav-links a:hover { color:var(--accent); }
+        .btn-gold { background:var(--accent); color:white; padding:16px 44px; border-radius:50px; text-decoration:none; font-weight:500; text-transform:uppercase; letter-spacing:1.5px; transition:all .4s; }
+        .btn-gold:hover { background:var(--accent-hover); transform:translateY(-4px); box-shadow:0 15px 35px rgba(197,160,89,.4); }
+
+        /* Hero */
+        .hero { position:relative; height:100vh; min-height:880px; display:flex; align-items:center; justify-content:center; text-align:center; color:white; overflow:hidden; }
+        .hero-bg { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80') center/cover no-repeat fixed; transform:scale(1.05); transition:transform 14s; }
+        .hero:hover .hero-bg { transform:scale(1.12); }
+        .hero-overlay { position:absolute; inset:0; background:linear-gradient(135deg, rgba(47,62,51,0.4), rgba(34,47,39,0.96)); }
+        .hero-content h1 { font-size:8.5rem; font-weight:300; font-style:italic; letter-spacing:6px; text-shadow:0 20px 50px rgba(0,0,0,0.7); }
+        .gold-line { width:160px; height:1px; background:var(--accent); margin:60px auto; opacity:0.8; }
+        .particles { position:absolute; inset:0; pointer-events:none; }
+        .particle { position:absolute; width:4px; height:4px; background:var(--accent); border-radius:50%; opacity:0.35; box-shadow:0 0 14px rgba(197,160,89,0.7); animation:float 20s infinite linear; }
+        @keyframes float { 0%{transform:translateY(100vh)} 10%{opacity:.4} 90%{opacity:.3} 100%{transform:translateY(-140px);opacity:0} }
+
+        /* Contact Section */
+        .contact-section { 
+            padding:180px 8% 140px; 
+            background:linear-gradient(rgba(249,248,244,0.97),rgba(249,248,244,0.97)), 
+                        url('https://images.unsplash.com/photo-1558591993-43fb0d129c4e?auto=format&fit=crop&q=80') center/cover fixed; 
+        }
+        .contact-grid { 
+            display:grid; 
+            grid-template-columns:1fr 1fr; 
+            gap:100px; 
+            max-width:1400px; 
+            margin:0 auto; 
+            align-items:start; 
+        }
+        .contact-info h2 { font-size:4.8rem; margin-bottom:40px; }
+        .contact-info p { font-size:1.3rem; margin:30px 0; max-width:520px; line-height:1.8; }
+        .contact-details { margin-top:60px; }
+        .contact-details div { 
+            margin:38px 0; 
+            font-size:1.28rem; 
+            display:flex; 
+            align-items:center; 
+            gap:16px;
+        }
+        .contact-details i { color:var(--accent); font-size:1.4rem; }
+
+        form { 
+            background:rgba(255,255,255,0.92); 
+            padding:70px 60px; 
+            border-radius:38px; 
+            box-shadow:0 40px 100px rgba(74,93,79,0.18); 
+            backdrop-filter:blur(12px);
+        }
+        input, textarea, select { 
+            width:100%; 
+            padding:20px 22px; 
+            margin:16px 0; 
+            border:1px solid #e0d9d0; 
+            border-radius:14px; 
+            font-family:'Montserrat',sans-serif; 
+            font-size:1.05rem; 
+            background:#fdfbf7;
+        }
+        textarea { height:190px; resize:none; }
+        form .btn-gold { 
+            width:100%; 
+            padding:22px; 
+            font-size:1.35rem; 
+            margin-top:25px; 
+        }
+
+        .map { 
+            margin-top:160px; 
+            height:560px; 
+            border-radius:38px; 
+            overflow:hidden; 
+            box-shadow:0 40px 100px rgba(0,0,0,0.18);
+        }
+
+        /* LUXURY FOOTER – SAME AS SERVICES PAGE */
+        footer {
+            background:var(--primary-dark);
+            color:#ccc;
+            padding:140px 8% 80px;
+        }
+        .footer-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:80px;
+            max-width:1500px;
+            margin:0 auto 100px;
+        }
+        .footer-grid h4 {
+            color:var(--accent);
+            margin-bottom:30px;
+            font-size:1.4rem;
+            letter-spacing:1px;
+        }
+        .footer-grid p, .footer-grid a {
+            color:#bbb;
+            line-height:2;
+            font-size:1.05rem;
+            text-decoration:none;
+            transition:all .3s;
+        }
+        .footer-grid a:hover {
+            color:var(--accent);
+        }
+        .social-icons {
+            margin-top:35px;
+        }
+        .social-icons a {
+            color:#ccc;
+            font-size:1.7rem;
+            margin-right:22px;
+            transition:all .4s;
+        }
+        .social-icons a:hover {
+            color:var(--accent);
+            transform:translateY(-6px);
+        }
+        .copyright {
+            text-align:center;
+            padding-top:60px;
+            border-top:1px solid #444;
+            color:#888;
+            font-size:0.98rem;
+            letter-spacing:0.5px;
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns:1fr; gap:80px; }
+            .map { height:450px; margin-top:100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo"><i class="fas fa-spa"></i> SERENITY</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="index.html#locations">Locations</a>
+            <a href="index.html#team">Team</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <a href="tel:+919876543210" class="btn-gold">Book Appointment</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="2000">
+            <p style="letter-spacing:14px; font-size:1.1rem; text-transform:uppercase;">We Are Here</p>
+            <h1>Connect With<br>Us</h1>
+            <div class="gold-line"></div>
+            <p style="font-size:1.6rem; max-width:820px; margin:40px auto 0;">Your journey to serenity begins with a single message.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-grid">
+            <div class="contact-info" data-aos="fade-right">
+                <h2>Let’s Begin Your Journey</h2>
+                <p>We are honored to guide you toward deep peace and renewal. Whether you have a question or are ready to book your sanctuary, our team is here with warmth and devotion.</p>
+                <div class="contact-details">
+                    <div><i class="fas fa-phone"></i> +91 98765 43210</div>
+                    <div><i class="fas fa-envelope"></i> hello@serenityspa.in</div>
+                    <div><i class="fas fa-map-marker-alt"></i> 40+ Locations Across India</div>
+                </div>
+            </div>
+            <form data-aos="fade-left">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number">
+                <select required>
+                    <option value="" disabled selected>Preferred Location</option>
+                    <option>Delhi</option>
+                    <option>Mumbai</option>
+                    <option>Bengaluru</option>
+                    <option>Rishikesh</option>
+                    <option>Goa</option>
+                    <option>Hyderabad</option>
+                </select>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn-gold">Send Message</button>
+            </form>
+        </div>
+
+        <div class="map" data-aos="fade-up">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.987654321!2d77.209!3d28.6139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM2JzQ2LjAiTiA3N8KwMTInMzIuMCJF!5e0!3m2!1sen!2sin!4v1634567890123" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- LUXURY FOOTER – SAME AS SERVICES PAGE -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="color:white; font-size:2.6rem; margin-bottom:30px;">
+                    <i class="fas fa-spa"></i> SERENITY
+                </div>
+                <p style="max-width:380px; line-height:1.9; color:#ccc;">
+                    India's premier luxury spa & wellness sanctuary offering authentic Ayurvedic and holistic therapies across 40+ cities.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="services.html">Services</a></p>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="index.html#locations">Locations</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p><i class="fas fa-phone" style="color:var(--accent);"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope" style="color:var(--accent);"></i> hello@serenityspa.in</p>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> 40+ Locations Across India</p>
+            </div>
+
+            <div>
+                <h4>Hours</h4>
+                <p>Mon–Fri: 10:00 – 21:00</p>
+                <p>Saturday: 09:00 – 22:00</p>
+                <p>Sunday: 10:00 – 20:00</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2025 Serenity Sanctuary • Crafted with devotion in India • All Rights Reserved
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({duration:1400,once:true});
+        window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80));
+
+        const p=document.getElementById('particles');
+        for(let i=0;i<70;i++){
+            const e=document.createElement('div'); 
+            e.classList.add('particle');
+            e.style.left=Math.random()*100+'vw';
+            e.style.animationDelay=Math.random()*20+'s';
+            e.style.animationDuration=15+Math.random()*20+'s';
+            p.appendChild(e);
+        }
+    </script>
+</body>
+</html>

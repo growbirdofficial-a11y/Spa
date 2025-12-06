@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Sanctuary | Luxury Spa & Wellness India</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4A5D4F;
+            --primary-dark: #2F3E33;
+            --accent: #C5A059;
+            --accent-hover: #D4B06A;
+            --bg-body: #F9F8F4;
+            --text-dark: #2C3630;
+            --text-muted: #7A857F;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --shadow-soft: 0 15px 40px -10px rgba(74, 93, 79, 0.12);
+            --shadow-hover: 0 25px 60px -12px rgba(74, 93, 79, 0.2);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.8;
+            background-image: radial-gradient(circle at center, #E8E6DE 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        h1,h2,h3,h4 { font-family: var(--font-heading); color: var(--primary-dark); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 28px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.5s ease;
+        }
+        nav.scrolled {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(20px);
+            padding: 18px 6%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 2.3rem;
+            font-family: var(--font-heading);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo i { color: var(--accent); font-size: 1.8rem; }
+        nav.scrolled .logo { color: var(--primary-dark); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            background: rgba(255,255,255,0.1);
+            padding: 14px 40px;
+            border-radius: 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        nav.scrolled .nav-links { background: none; padding:0; border:none; }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            transition: 0.3s;
+            position: relative;
+        }
+        nav.scrolled .nav-links a { color: var(--text-dark); }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1.5px;
+            bottom: -8px;
+            left: 0;
+            background: var(--accent);
+            transition: 0.4s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s ease;
+        }
+        .btn-gold {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-gold:hover {
+            background: var(--accent-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(197,160,89,0.35);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44,54,48,0.55), rgba(44,54,48,0.35)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&q=85') center/cover no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 3px;
+            margin: 25px 0;
+            text-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Stats */
+        .stats {
+            padding: 80px 8%;
+            background: white;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .stat-item h3 {
+            font-size: 3.2rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        /* Locations */
+        .locations {
+            padding: 140px 8% 120px;
+            text-align: center;
+            background: white;
+        }
+        .sub-title {
+            display: inline-block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .main-title {
+            font-size: 4rem;
+            margin-bottom: 25px;
+        }
+        .locations p {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+        }
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 35px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        .city {
+            padding: 40px 20px;
+            background: var(--bg-body);
+            border-radius: 22px;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            border: 1px solid rgba(197,160,89,0.12);
+        }
+        .city:hover {
+            background: white;
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+        .city i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            transition: 0.4s;
+        }
+        .city:hover i { color: var(--primary); transform: scale(1.2); }
+        .city span {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+        }
+
+        /* About */
+        .about {
+            padding: 140px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 100px;
+            align-items: center;
+            background: white;
+        }
+
+        /* Services */
+        .services {
+            padding: 140px 8%;
+            background: var(--bg-body);
+            text-align: center;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+        .service-card {
+            background: white;
+            padding: 50px 35px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: 0.5s;
+        }
+        .service-card:hover {
+            transform: translateY(-18px);
+            box-shadow: var(--shadow-hover);
+        }
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 30px;
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(rgba(74, 93, 79, 0.92), rgba(74, 93, 79, 0.92)), url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover;
+            background-attachment: fixed;
+            padding: 140px 8%;
+            text-align: center;
+            color: white;
+        }
+        .promo-border {
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 80px;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Team */
+        .team {
+            padding: 140px 8%;
+            background: white;
+            text-align: center;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            margin-top: 70px;
+        }
+        .member-img-wrapper {
+            overflow: hidden;
+            border-radius: 200px 200px 20px 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-soft);
+        }
+        .member-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .team-member:hover .member-img { transform: scale(1.08); }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: #ddd;
+            padding: 120px 8% 50px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .social-icons a {
+            color: #ddd;
+            font-size: 1.4rem;
+            margin-right: 15px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { color: var(--accent); transform: translateY(-4px); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.8rem; }
+            .main-title { font-size: 3rem; }
+            .nav-links { display: none; }
+            .locations h2 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fas fa-spa"></i> SERENITY
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="tel:+919876543210" class="btn btn-gold">Book Now</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1800">
+            <p style="letter-spacing:8px; font-size:1rem; opacity:0.9;">LUXURY WELLNESS SANCTUARY</p>
+            <h1>Holistic Healing<br>For Body & Soul</h1>
+            <a href="#locations" class="btn" style="background:white; color:var(--primary-dark); margin-top:40px; padding:18px 50px;">
+                Find Your Sanctuary
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item" data-aos="fade-up">
+                <h3>12+</h3>
+                <p>Years of Excellence</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                <h3>98%</h3>
+                <p>Client Satisfaction</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                <h3>40+</h3>
+                <p>Locations Across India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations -->
+   <section class="locations" id="locations">
+    <span class="sub-title">Nationwide Presence</span>
+    <h2 class="main-title">Find A Spa Near Me</h2>
+    <p>We have a strong nationwide presence, with 40+ outlets in five-star hotels, luxury malls, high-end streets, and prime locations across India.<br>Find your nearest wellness escape today!</p>
+
+    <div class="city-grid">
+        <div class="city" data-aos="zoom-in">
+            <i class="fas fa-monument"></i>
+            <span>Ahmedabad</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="100">
+            <i class="fas fa-building"></i>
+            <span>Bangalore</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="200">
+            <!-- Chennai → Marina Beach / Kapaleeshwarar Temple style -->
+            <i class="fas fa-place-of-worship"></i>
+            <span>Chennai</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="300">
+            <i class="fas fa-umbrella-beach"></i>
+            <span>Cochin</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="400">
+            <i class="fas fa-landmark"></i>
+            <span>New Delhi</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="500">
+            <i class="fas fa-mosque"></i>
+            <span>Hyderabad</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="600">
+            <i class="fas fa-city"></i>
+            <span>Mumbai</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="700">
+            <!-- Jaipur → Hawa Mahal / Palace icon -->
+            <i class="fas fa-archway"></i>
+            <span>Jaipur</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="800">
+            <i class="fas fa-mountain"></i>
+            <span>Pune</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="900">
+            <i class="fas fa-water"></i>
+            <span>Goa</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="1000">
+            <i class="fas fa-university"></i>
+            <span>Kolkata</span>
+        </div>
+        <div class="city" data-aos="zoom-in" data-aos-delay="1100">
+            <i class="fas fa-tree"></i>
+            <span>Gurgaon</span>
+        </div>
+    </div>
+</section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div data-aos="fade-right">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Spa Interior" style="width:100%; border-radius:30px; box-shadow:var(--shadow-soft);">
+        </div>
+        <div data-aos="fade-left">
+            <span class="sub-title">Our Legacy</span>
+            <h2 class="main-title">A Sanctuary<br>for Your Senses</h2>
+            <p style="color:var(--text-muted); margin:25px 0; font-size:1.1rem;">
+                Nestled across India’s finest locations, Serenity brings ancient healing wisdom and modern luxury together. Our expert therapists use only 100% organic products in serene, private suites designed for complete rejuvenation.
+            </p>
+            <a href="#" class="btn btn-gold">Discover Our Story</a>
+        </div>
+    </section>
+
+    <!-- Services -->
+ <section class="luxury-services-section" id="services">
+    <div class="container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+            <span class="sub-title">Wellness Menu</span>
+            <h2 class="main-title">Signature Treatments</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <!-- Card 1 -->
+            <div class="service-card">
+                <div class="image-wrapper">
+                    <img src="images/bissil.jpg" alt="Blissful Therapy">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="content">
+                    <h3>Blissful Therapy <span class="duration">60 Min</span></h3>
+                    <p>An aromatic massage that calms the senses and promotes deep relaxation with essential oils.</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="service-card">
+                <div class="image-wrapper">
+                    <img src="images/spa.jpg" alt="Spa Manicure">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="content">
+                    <h3>Spa Manicure</h3>
+                    <p>A luxurious manicure experience with exfoliation, hydration mask, and flawless polish application.</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="service-card">
+                <div class="image-wrapper">
+                    <img src="images/jio.jpg" alt="Rejuvenation Therapy">
+                    <div class="image-overlay"></div>
+                </div>
+                <div class="content">
+                    <h3>Rejuvenation Therapy <span class="duration">90 Min</span></h3>
+                    <p>A deeply restorative full-body treatment combining Swedish & Balinese techniques for ultimate renewal.</p>
+                    <button class="book-btn">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Add more cards as needed -->
+        </div>
+    </div>
+</section>
+
+<style>
+.luxury-services-section {
+    padding: 120px 20px 100px;
+    background: linear-gradient(to bottom, #fdfbfa 0%, #f5f2ed 100%);
+    font-family: 'Playfair Display', serif; /* Luxury font */
+    color: #444;
+}
+
+.container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 90px;
+}
+
+.sub-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #b89b6a;
+    font-family: 'Lato', sans-serif;
+}
+
+.main-title {
+    font-size: 48px;
+    font-weight: 400;
+    color: #2d2a26;
+    margin: 15px 0 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.title-underline {
+    width: 80px;
+    height: 2px;
+    background: #b89b6a;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 40px;
+}
+
+.service-card {
+    border-radius: 24px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.service-card:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+}
+
+.image-wrapper {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.service-card:hover .image-wrapper img {
+    transform: scale(1.1);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.4), transparent 50%);
+}
+
+.content {
+    padding: 34px 30px 40px;
+    text-align: center;
+    background: white;
+}
+
+.content h3 {
+    font-size: 26px;
+    color: #2d2a26;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.duration {
+    font-size: 16px;
+    color: #b89b6a;
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    display: block;
+    margin-top: 6px;
+}
+
+.content p {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #666;
+    margin-bottom: 28px;
+    font-family: 'Lato', sans-serif;
+}
+
+.book-btn {
+    background: transparent;
+    color: #b89b6a;
+    border: 2px solid #b89b6a;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Lato', sans-serif;
+}
+
+.book-btn:hover {
+    background: #b89b6a;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-title { font-size: 40px; }
+    .services-grid { gap: 30px; }
+}
+
+@media (max-width: 768px) {
+    .luxury-services-section { padding: 90px 15px; }
+    .main-title { font-size: 36px; }
+    .content h3 { font-size: 24px; }
+}
+</style>
+
+<!-- Google Fonts (head mein add kar dena) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Promo Banner -->
+   <!-- ULTRA PREMIUM GIFT CARD SECTION -->
+<section class="gift-premium-section">
+    <div class="gift-overlay"></div>
+    <div class="gift-container">
+
+        <div class="gift-card-wrapper" data-aos="zoom-in" data-aos-duration="1400">
+            
+            <!-- Floating Gift Icon with Glow -->
+            <div class="gift-icon-box">
+                <i class="fas fa-gift"></i>
+            </div>
+
+            <!-- Main Content -->
+            <div class="gift-content">
+                <span class="gift-subtitle">The Ultimate Gesture of Care</span>
+                <h2 class="gift-title">Gift the Experience<br>of True Serenity</h2>
+                <p class="gift-desc">
+                    Surprise your loved ones with a luxurious Serenity Gift Card — redeemable across 40+ premium outlets in Delhi, Mumbai, Bangalore, Goa & more. 
+                    Valid for all signature treatments, spa days, and wellness journeys.
+                </p>
+
+                <!-- Price Tags (Optional Elegance) -->
+                <div class="gift-prices">
+                    <span>Starting from ₹2,500</span>
+                    <span>₹5,000</span>
+                    <span>₹10,000</span>
+                    <span>Custom Amount</span>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="gift-actions">
+                    <a href="#" class="gift-btn primary">
+                        <span>Buy Gift Card Now</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#" class="gift-btn secondary">
+                        <i class="fas fa-envelope"></i> Send as e-Gift
+                    </a>
+                </div>
+
+                <!-- Trust Badge -->
+                <div class="gift-trust">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Instant Delivery • Valid for 12 Months • 100% Secure</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.gift-premium-section {
+    position: relative;
+    padding: 160px 20px;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+    background-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+.gift-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(30,20,10,0.88) 100%);
+    backdrop-filter: blur(2px);
+}
+
+.gift-container {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.gift-card-wrapper {
+    background: linear-gradient(145deg, #1e1e1e, #0a0a0a);
+    padding: 80px 60px;
+    border-radius: 32px;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    box-shadow: 
+        0 30px 80px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Golden Top Border Glow */
+.gift-card-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20%; right: 20%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #C5A059, transparent);
+    border-radius: 0 0 50% 50%;
+    box-shadow: 0 0 20px #C5A059;
+}
+
+.gift-icon-box {
+    width: 110px;
+    height: 110px;
+    background: linear-gradient(135deg, #C5A059, #E8C07A);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin: 0 auto 35px;
+    box-shadow: 0 15px 40px rgba(197, 160, 89, 0.4);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.gift-subtitle {
+    font-size: 16px;
+    color: #C5A059;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.gift-title {
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 20px 0 25px;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(to right, #fff, #C5A059);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gift-desc {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #ddd;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    opacity: 0.95;
+}
+
+.gift-prices {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.gift-prices span {
+    background: rgba(197, 160, 89, 0.15);
+    color: #C5A059;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    transition: all 0.3s;
+}
+
+.gift-prices span:hover {
+    background: #C5A059;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.gift-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 40px 0;
+}
+
+.gift-btn {
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.gift-btn.primary {
+    background: linear-gradient(135deg, #C5A059, #E8C07A);
+    color: white;
+    box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4);
+}
+
+.gift-btn.primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(197, 160, 89, 0.5);
+}
+
+.gift-btn.secondary {
+    background: transparent;
+    color: #C5A059;
+    border: 2px solid #C5A059;
+}
+
+.gift-btn.secondary:hover {
+    background: #C5A059;
+    color: white;
+}
+
+.gift-trust {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+.gift-trust i {
+    color: #C5A059;
+    margin-right: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gift-title { font-size: 38px; }
+    .gift-card-wrapper { padding: 60px 30px; }
+    .gift-actions { flex-direction: column; align-items: center; }
+    .gift-btn { width: 80%; justify-content: center; }
+}
+</style>
+
+<!-- Font (head mein daal do agar nahi hai) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- OUR PROCESS SECTION – EXACTLY LIKE YOUR IMAGE -->
+<section class="process-section">
+    <div class="process-container">
+
+        <!-- Header -->
+        <div class="process-header" data-aos="fade-up">
+            <p class="process-small">How it works?</p>
+            <h2 class="process-title">Our Process</h2>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="process-steps">
+
+            <!-- Step 1 -->
+            <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-circle">
+                    <img src="images/oop.jpg" alt="Online Booking">
+                </div>
+                <div class="step-content">
+                    <h4>Online Booking</h4>
+                    <span class="step-number">01</span>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-circle">
+                    <img src="images/spoo.jpg" alt="Expert Therapist">
+                </div>
+                <div class="step-content">
+                    <h4>Expert Therapist</h4>
+                    <span class="step-number">02</span>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="process-step" data-aos="fade-up" data-aos-delay="500">
+                <div class="step-circle">
+                    <img src="images/tos.jpg" alt="Special Discount">
+                </div>
+                <div class="step-content">
+                    <h4>Special Discount</h4>
+                    <span class="step-number">03</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+.process-section {
+    padding: 140px 5% 120px;
+    background: #FFFFFF;
+    text-align: center;
+}
+
+.process-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.process-header {
+    margin-bottom: 90px;
+}
+
+.process-small {
+    font-size: 16px;
+    color: #666;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.process-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Process Steps Grid */
+.process-steps {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+}
+
+.process-step {
+    position: relative;
+    width: 300px;
+}
+
+.step-circle {
+    width: 260px;
+    height: 260px;
+    background: #FFF8F0;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+}
+
+.step-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.process-step:hover .step-circle {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+}
+
+.step-content h4 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.step-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #C5A059;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .process-title { font-size: 40px; }
+    .process-steps { gap: 60px; }
+    .step-circle { width: 220px; height: 220px; }
+}
+
+@media (max-width: 768px) {
+    .process-section { padding: 100px 5% 80px; }
+    .process-title { font-size: 36px; }
+    .process-steps {
+        flex-direction: column;
+        align-items: center;
+        gap: 70px;
+    }
+    .step-circle { width: 240px; height: 240px; }
+}
+</style>
+
+<!-- Font (head mein daal dena agar nahi hai) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- OUR EXPERT THERAPISTS SECTION – EXACTLY LIKE YOUR IMAGE -->
+<section class="therapist-gallery-section">
+    <div class="therapist-container">
+
+        <!-- Heading -->
+        <div class="therapist-header" data-aos="fade-up">
+            <h2 class="therapist-title">Our Expert Therapist at Spa & Hotels</h2>
+            <p class="therapist-desc">
+                luxury massage spa in Delhi, Noida, and Gurgaon with our skilled massage therapists. 
+                We also offer <a href="#" class="jobs-link">spa jobs in Delhi NCR</a> with a salary package up to 120K.
+            </p>
+        </div>
+
+        <!-- Horizontal Gallery -->
+        <div class="therapist-gallery" data-aos="fade-up" data-aos-delay="200">
+            <div class="gallery-item">
+                <img src="images/mass.jpg" alt="Expert Therapist">
+            </div>
+            <div class="gallery-item">
+                <img src="images/teh.jpg" alt="Massage Session">
+            </div>
+            <div class="gallery-item">
+                <img src="images/team.jpg" alt="Team of Therapists">
+            </div>
+            <div class="gallery-item">
+                <img src="images/relax.jpg" alt="Relaxing Treatment">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.therapist-gallery-section {
+    padding: 120px 5% 100px;
+    background: #FAF9F7;
+    text-align: center;
+}
+
+.therapist-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.therapist-header {
+    margin-bottom: 70px;
+}
+
+.therapist-title {
+    font-size: 46px;
+    font-weight: 600;
+    color: transparent;
+    background: linear-gradient(to right, #B89B6A, #D4B06A);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 18px;
+}
+
+.therapist-desc {
+    font-size: 17px;
+    color: #666;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.jobs-link {
+    color: #4A90E2;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.jobs-link:hover {
+    color: #2E6BB0;
+}
+
+.therapist-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    flex: 1;
+    min-width: 260px;
+    max-width: 320px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Mobile Responsive */
+@media (max-width: 992px) {
+    .therapist-title { font-size: 38px; }
+    .therapist-gallery { gap: 20px; }
+    .gallery-item { max-width: 45%; }
+}
+
+@media (max-width: 640px) {
+    .therapist-gallery-section { padding: 90px 5% 70px; }
+    .therapist-title { font-size: 32px; }
+    .therapist-gallery {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+    .gallery-item {
+        max-width: 90%;
+        width: 100%;
+    }
+    .gallery-item img { height: 180px; }
+}
+</style>
+
+<!-- Font (head mein daal dena agar nahi hai) -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="color:white; justify-content:flex-start; margin-bottom:20px;">
+                    <i class="fas fa-spa"></i> SERENITY
+                </div>
+                <p style="color:#aaa; max-width:300px;">India's premier luxury spa chain offering holistic wellness in 40+ cities.</p>
+                <div class="social-icons" style="margin-top:20px;">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="color:var(--accent); margin-bottom:20px;">Contact</h4>
+                <p><i class="fas fa-phone" style="color:var(--accent); width:20px;"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope" style="color:var(--accent); width:20px;"></i> hello@serenityspa.in</p>
+            </div>
+            <div>
+                <h4 style="color:var(--accent); margin-bottom:20px;">Hours</h4>
+                <p>Mon–Fri: 10:00 – 21:00</p>
+                <p>Saturday: 09:00 – 22:00</p>
+                <p>Sunday: 10:00 – 20:00</p>
+            </div>
+        </div>
+        <div style="text-align:center; padding-top:40px; border-top:1px solid #444; color:#888; font-size:0.9rem;">
+            © 2025 Serenity Sanctuary • All Rights Reserved
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            offset: 120,
+            duration: 1200,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+        });
+    </script>
+</body>
+</html>

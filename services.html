@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Serenity Sanctuary – Luxury Spa & Wellness India</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+
+    <style>
+        :root {
+            --primary: #4A5D4F;
+            --primary-dark: #2F3E33;
+            --accent: #C5A059;
+            --accent-hover: #D4B06A;
+            --bg-body: #F9F8F4;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+        body { font-family:'Montserrat',sans-serif; background:var(--bg-body); color:#2C3630; line-height:1.9; overflow-x:hidden; }
+        h1,h2,h3,h4 { font-family:'Cormorant Garamond',serif; color:var(--primary-dark); }
+
+        /* Navigation */
+        nav { position:fixed; width:100%; padding:28px 6%; display:flex; justify-content:space-between; align-items:center; z-index:1000; transition:all .5s; }
+        nav.scrolled { background:rgba(255,255,255,0.96); backdrop-filter:blur(20px); padding:18px 6%; box-shadow:0 8px 32px rgba(0,0,0,.06); }
+        .logo { font-weight:700; font-size:2.3rem; color:white; display:flex; align-items:center; gap:12px; }
+        .logo i { color:var(--accent); }
+        nav.scrolled .logo { color:var(--primary-dark); }
+        .nav-links a { color:white; text-decoration:none; font-size:0.88rem; text-transform:uppercase; letter-spacing:1.8px; margin:0 20px; transition:0.3s; }
+        nav.scrolled .nav-links a { color:#2C3630; }
+        .nav-links a:hover { color:var(--accent); }
+        .btn-gold { background:var(--accent); color:white; padding:16px 44px; border-radius:50px; text-decoration:none; font-weight:500; text-transform:uppercase; letter-spacing:1.5px; transition:all .4s; }
+        .btn-gold:hover { background:var(--accent-hover); transform:translateY(-4px); box-shadow:0 15px 35px rgba(197,160,89,.4); }
+
+        /* HERO */
+        .hero-image { position:relative; height:100vh; min-height:880px; display:flex; align-items:center; justify-content:center; text-align:center; color:white; overflow:hidden; }
+        .hero-bg { position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1600334089648-b0d9d3022eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2400&q=95') center/cover no-repeat fixed; transform:scale(1.05); transition:transform 14s ease-out; }
+        .hero-image:hover .hero-bg { transform:scale(1.12); }
+        .hero-overlay { position:absolute; inset:0; background:linear-gradient(135deg, rgba(47,62,51,0.4) 0%, rgba(47,62,51,0.7) 60%, rgba(34,47,39,0.96) 100%); }
+        .hero-content .pretitle { font-size:1.1rem; letter-spacing:14px; opacity:0.9; margin-bottom:20px; text-transform:uppercase; font-weight:500; }
+        .hero-content h1 { font-size:8.5rem; font-weight:300; font-style:italic; line-height:1; letter-spacing:6px; text-shadow:0 20px 50px rgba(0,0,0,0.7); }
+        .hero-content .subtitle { font-size:1.6rem; max-width:820px; margin:40px auto 0; opacity:0.95; line-height:1.8; font-weight:300; }
+        .gold-line { width:160px; height:1px; background:var(--accent); margin:60px auto; opacity:0.8; }
+        .particles { position:absolute; inset:0; pointer-events:none; }
+        .particle { position:absolute; width:4px; height:4px; background:var(--accent); border-radius:50%; opacity:0.35; box-shadow:0 0 14px rgba(197,160,89,0.7); animation:float 20s infinite linear; }
+        @keyframes float { 0%{transform:translateY(100vh) rotate(0deg);opacity:0} 10%{opacity:0.4} 90%{opacity:0.3} 100%{transform:translateY(-140px) rotate(360deg);opacity:0} }
+
+        /* === PERFECT SERVICE CARDS – TEXT FULLY VISIBLE ON HOVER === */
+        .services-section { 
+            padding:180px 8% 140px; 
+            background:linear-gradient(rgba(249,248,244,0.97),rgba(249,248,244,0.97)), 
+                        url('https://images.unsplash.com/photo-1558591993-43fb0d129c4e?auto=format&fit=crop&q=80') center/cover fixed; 
+        }
+        .sub-title { font-size:0.9rem; text-transform:uppercase; letter-spacing:6px; color:var(--accent); text-align:center; font-weight:600; margin-bottom:15px; }
+        .main-title { font-size:4.8rem; text-align:center; margin-bottom:100px; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            position: relative;
+            height: 460px;
+            border-radius: 42px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(74,93,79,0.15);
+            transition: all 0.8s cubic-bezier(0.23,1,0.32,1);
+            cursor: pointer;
+        }
+        .service-card:hover {
+            transform: translateY(-30px) scale(1.06);
+            box-shadow: 0 50px 110px rgba(197,160,89,0.35);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.4s ease;
+        }
+        .service-card:hover .service-img {
+            transform: scale(1.22);
+        }
+
+        /* Beautiful Gradient Overlay on Hover */
+        .service-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, 
+                rgba(74,93,79,0.15) 0%, 
+                rgba(74,93,79,0.65) 40%, 
+                rgba(197,160,89,0.92) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .service-card:hover .service-overlay {
+            opacity: 1;
+        }
+
+        /* Floating Gold Icon */
+        .service-icon-circle {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96px;
+            height: 96px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.6rem;
+            box-shadow: 0 20px 50px rgba(197,160,89,0.5);
+            opacity: 0;
+            transition: all 0.8s 0.2s;
+            z-index: 3;
+        }
+        .service-card:hover .service-icon-circle {
+            opacity: 1;
+            top: 50px;
+        }
+
+        /* Perfectly Readable Content */
+        .service-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 50px 30px;
+            text-align: center;
+            color: white;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+            z-index: 2;
+        }
+        .service-card:hover .service-content {
+            transform: translateY(0);
+        }
+        .service-content h3 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            font-weight: 400;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+        .service-content p {
+            font-size: 1.05rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s 0.3s;
+            line-height: 1.8;
+            max-height: 120px;
+            overflow: hidden;
+        }
+        .service-card:hover .service-content p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .duration {
+            margin-top: 18px;
+            font-weight: 700;
+            color: #FFF8E1;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* PACKAGES */
+       /* UNIQUE DROPLET SHAPE PACKAGES – COMPACT & PERFECT */
+.packages-section {
+    padding: 160px 8% 140px;
+    background: linear-gradient(135deg, #f9f7f2 0%, #e9e5dc 100%);
+}
+
+.droplet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 50px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.droplet-card {
+    position: relative;
+    height: 480px;                    /* Compact height */
+    cursor: pointer;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.9s cubic-bezier(0.23,1,0.32,1);
+}
+
+.droplet-card:hover {
+    transform: translateY(-25px) scale(1.04);
+}
+
+/* Unique Droplet Shape (not oval, not rectangle) */
+.droplet-shape {
+    position: absolute;
+    inset: 15px 25px;
+    background: linear-gradient(135deg, 
+        rgba(74,93,79,0.95) 0%, 
+        rgba(90,110,85,0.9) 40%, 
+        rgba(197,160,89,0.75) 100%);
+    border-radius: 60% 40% 70% 50% / 70% 60% 40% 50%;
+    box-shadow: 
+        inset 0 0 90px rgba(197,160,89,0.35),
+        0 30px 70px rgba(0,0,0,0.25);
+    animation: subtleBreathe 16s ease-in-out infinite;
+    transition: all 1s ease;
+}
+
+@keyframes subtleBreathe {
+    0%, 100% { border-radius: 60% 40% 70% 50% / 70% 60% 40% 50%; }
+    50% { border-radius: 50% 50% 60% 40% / 60% 50% 50% 60%; }
+}
+
+.droplet-card:hover .droplet-shape {
+    border-radius: 55% 45% 65% 45% / 65% 55% 45% 55%;
+    box-shadow: 
+        inset 0 0 120px rgba(197,160,89,0.55),
+        0 60px 100px rgba(197,160,89,0.35);
+}
+
+/* Golden Glow Border */
+.droplet-glow {
+    position: absolute;
+    inset: 8px;
+    border: 2px solid transparent;
+    border-radius: 60% 40% 70% 50% / 70% 60% 40% 50%;
+    background: linear-gradient(45deg, transparent, var(--accent), transparent) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.4;
+    transition: opacity 1s ease;
+}
+
+.droplet-card:hover .droplet-glow {
+    opacity: 1;
+}
+
+/* Ribbon */
+.ribbon {
+    position: absolute;
+    top: 28px;
+    right: -50px;
+    background: var(--accent);
+    color: white;
+    padding: 8px 62px;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transform: rotate(45deg);
+    box-shadow: 0 5px 20px rgba(197,160,89,0.5);
+    z-index: 10;
+}
+
+/* Content – Always perfectly inside */
+.droplet-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    color: white;
+    width: 100%;
+    padding: 0 30px;
+}
+
+.droplet-content h3 {
+    font-size: 2.4rem;
+    margin-bottom: 12px;
+    font-weight: 400;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 15px 0 35px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* List & Button – reveal on hover only */
+.reveal-list,
+.reveal-btn {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.9s cubic-bezier(0.23,1,0.32,1);
+}
+
+.droplet-card:hover .reveal-list,
+.droplet-card:hover .reveal-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-list {
+    list-style: none;
+    margin: 30px 0;
+}
+
+.reveal-list li {
+    padding: 10px 0;
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+.droplet-card:hover .reveal-list li {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.droplet-card:hover .reveal-list li:nth-child(1) { transition-delay: 0.3s; }
+.droplet-card:hover .reveal-list li:nth-child(2) { transition-delay: 0.4s; }
+.droplet-card:hover .reveal-list li:nth-child(3) { transition-delay: 0.5s; }
+.droplet-card:hover .reveal-list li:nth-child(4) { transition-delay: 0.6s; }
+
+.reveal-btn {
+    margin-top: 30px;
+    padding: 18px 52px;
+    font-size: 1.15rem;
+    transition-delay: 0.6s !important;
+}
+
+        /* CTA & FOOTER */
+/* COMPACT LUXURY CTA – FINAL VERSION */
+.luxury-cta {
+    position: relative;
+    padding: 140px 8% 120px;        /* Reduced height */
+    text-align: center;
+    overflow: hidden;
+}
+
+.cta-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80') center/cover no-repeat;
+    filter: brightness(0.35) contrast(1.25);
+    transform: scale(1.1);
+}
+
+.cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, 
+        rgba(30,40,33,0.96) 0%, 
+        rgba(47,62,51,0.92) 50%, 
+        rgba(70,65,45,0.88) 100%);
+}
+
+.cta-particles::before, .cta-particles::after {
+    content: '';
+    position: absolute;
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 25px var(--accent);
+    opacity: 0.4;
+    animation: floatSlow 22s infinite linear;
+}
+.cta-particles::before { top: 30%; left: 15%; }
+.cta-particles::after { top: 60%; right: 20%; animation-delay: 7s; }
+
+.mandala {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, transparent 40%, rgba(197,160,89,0.08) 100%);
+    border: 1px solid rgba(197,160,89,0.12);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.35;
+    animation: rotate 100s linear infinite;
+}
+
+/* Content – perfectly balanced */
+.cta-content {
+    position: relative;
+    z-index: 5;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    font-size: 6.8rem;              /* Slightly smaller but still grand */
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.glow-text {
+    display: block;
+    background: linear-gradient(90deg, #f0e6d2 0%, var(--accent) 50%, #f0e6d2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 50px rgba(197,160,89,0.5);
+}
+
+.accent-stroke {
+    font-size: 7.4rem;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 4px;
+}
+
+.cta-subtitle {
+    font-size: 1.7rem;
+    margin: 0 auto 50px;
+    max-width: 800px;
+    line-height: 1.7;
+    opacity: 0.95;
+}
+
+.limited {
+    color: var(--accent);
+    font-weight: 600;
+    text-shadow: 0 0 20px rgba(197,160,89,0.6);
+}
+
+/* Perfectly spaced actions */
+.cta-actions {
+    margin-top: 40px;
+}
+
+.btn-royal {
+    background: var(--accent);
+    color: white;
+    padding: 24px 80px;
+    border-radius: 60px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 20px 50px rgba(197,160,89,0.5);
+    transition: all 0.5s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-royal:hover {
+    transform: translateY(-6px);
+    background: var(--accent-hover);
+    box-shadow: 0 35px 70px rgba(197,160,89,0.65);
+    padding: 24px 90px;
+}
+
+.btn-royal i {
+    margin-left: 14px;
+    font-size: 1.7rem;
+}
+
+.phone-display {
+    margin-top: 24px;
+    font-size: 1.85rem;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.phone-display i {
+    margin-right: 12px;
+    animation: pulse 2s infinite;
+}
+
+/* Responsive fine-tuning */
+@media (max-width: 768px) {
+    .luxury-cta { padding: 120px 6% 100px; }
+    .cta-content h2 { font-size: 5rem; }
+    .accent-stroke { font-size: 5.6rem; }
+    .btn-royal { padding: 20px 60px; font-size: 1.35rem; }
+}
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        footer { background:var(--primary-dark); color:#ddd; padding:70px 8% 60px; }
+        .footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:70px; max-width:1400px; margin:0 auto 80px; }
+        .footer-grid h4 { color:var(--accent); margin-bottom:25px; font-size:1.3rem; }
+        .social-icons a { color:#ccc; font-size:1.5rem; margin-right:18px; transition:all .3s; }
+        .social-icons a:hover { color:var(--accent); transform:translateY(-5px); }
+        .copyright { text-align:center; padding-top:50px; border-top:1px solid #444; color:#888; font-size:0.95rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo"><i class="fas fa-spa"></i> SERENITY</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <a href="tel:+919876543210" class="btn-gold">Book Appointment</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-image">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="2000">
+            <p class="pretitle">Wellness Sanctuary</p>
+            <h1>Signature<br>Rituals</h1>
+            <div class="gold-line"></div>
+            <p class="subtitle">Where ancient Ayurvedic wisdom meets contemporary luxury — every ritual is an invitation to transcend.</p>
+            <a href="tel:+919876543210" class="btn-gold" style="margin-top:60px; padding:20px 70px; font-size:1.2rem;">Begin Your Journey</a>
+        </div>
+    </section>
+
+    <!-- 7 SACRED SERVICE CARDS – NOW PERFECTLY VISIBLE ON HOVER -->
+    <section class="services-section">
+        <div data-aos="fade-up">
+            <p class="sub-title">Curated Therapies</p>
+            <h2 class="main-title">Our Signature Rituals</h2>
+        </div>
+
+        <div class="services-grid">
+            <!-- 1. Swedish Massage -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <img src="images/swedish.jpg" alt="Swedish Massage" class="service-img">
+                <div class="service-overlay"></div>
+                <div class="service-icon-circle"><i class="fas fa-hand-sparkles"></i></div>
+                <div class="service-content">
+                    <h3>Swedish Massage</h3>
+                    <p>A silken river of long, gliding strokes and gentle kneading that melts away the noise of the world. Like warm sunlight on skin, it restores circulation and bathes every muscle in liquid calm.</p>
+                    <div class="duration">60 / 90 minutes</div>
+                </div>
+            </div>
+
+            <!-- 2. Rejuvenation Therapy -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <img src="images/rejuvenating.jpg" alt="Rejuvenation Therapy" class="service-img">
+                <div class="service-overlay"></div>
+                <div class="service-icon-circle"><i class="fas fa-leaf"></i></div>
+                <div class="service-content">
+                    <h3>Rejuvenation Therapy</h3>
+                    <p>An ancient Himalayan elixir of rare herbs and warm medicated oils poured in sacred rhythm over marma points. Every cell awakens, glows, remembers its youth.</p>
+                    <div class="duration">90 / 120 minutes</div>
+                </div>
+            </div>
+
+            <!-- 3. Ayurvedic Abhyanga -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80" alt="Ayurvedic Abhyanga" class="service-img">
+                <div class="service-overlay"></div>
+                <div class="service-icon-circle"><i class="fas fa-hands"></i></div>
+                <div class="service-content">
+                    <h3>Ayurvedic Abhyanga</h3>
+                    <p>Two therapists move as one in a choreographed dance of warm herbal rivers flowing over skin. Doshas come into perfect harmony; the entire being exhales centuries of fatigue.</p>
+                    <div class="duration">75 / 100 minutes</div>
+                </div>
+            </div>
+
+            <!-- 4. Aroma Therapy -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                <img src="images/aroma.jpg" alt="Aroma Therapy" class="service-img">
+                <div class="service-overlay"></div>
+                <div class="service-icon-circle"><i class="fas fa-vial"></i></div>
+                <div class="service-content">
+                    <h3>Aroma Therapy</h3>
+                    <p>Essences distilled from sacred jasmine fields and Himalayan cedar forests weave through breath and skin. Emotions lift like incense smoke; the heart remembers joy it had forgotten.</p>
+                    <div class="duration">60 / 90 minutes</div>
+                </div>
+            </div>
+
+            <!-- 5. Hot Stone Therapy -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                <img src="images/stone.jpg" alt="Hot Stone Therapy" class="service-img">
+                <div class="service-overlay"></div>
+                <div class="service-icon-circle"><i class="fas fa-gem"></i></div>
+                <div class="service-content">
+                    <h3> Stone Therapy</h3>
+                    <p>Smooth basalt stones, warmed by fire and river, rest along the spine like ancient guardians. Heat penetrates to the bone, melting glaciers of tension; the body sighs into molten peace.</p>
+                    <div class="duration">90 minutes</div>
+                </div>
+            </div>
+
+            <!-- 6. Sports Massage -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+                <img src="images/sports.jpg" alt="Sports Massage" class="service-img">
+                <div class="service-overlay"></div>
+                <div class="service-icon-circle"><i class="fas fa-running"></i></div>
+                <div class="service-content">
+                    <h3>Sports Massage</h3>
+                    <p>Deep, deliberate pressure hunts down every knot forged by exertion. Muscles lengthen like temple banners in the wind; power returns, and the warrior within stands taller.</p>
+                    <div class="duration">60 / 90 minutes</div>
+                </div>
+            </div>
+
+            <!-- 7. Deep Tissue Healing -->
+            <div class="service-card" data-aos="fade-up" data-aos-delay="700">
+                <img src="images/tissue.jpg" alt="Deep Tissue Healing" class="service-img">
+                <div class="service-overlay"></div>
+                <div class="service-icon-circle"><i class="fas fa-heart-pulse"></i></div>
+                <div class="service-content">
+                    <h3>Deep Tissue Healing</h3>
+                    <p>Slow, unhurried pressure travels beneath the surface to untangle years of silent holding. Fascia releases like lotus petals at dawn; posture realigns, breath deepens, and the body finally comes home to itself.</p>
+                    <div class="duration">75 / 100 minutes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4 PREMIUM WELLNESS PACKAGES -->
+<!-- NEW OVAL LUXURY PACKAGES -->
+<!-- UNIQUE DROPLET-SHAPE LUXURY PACKAGES (FINAL VERSION) -->
+<section class="packages-section">
+    <div class="packages-container" data-aos="fade-up">
+        <p class="sub-title">Curated Journeys</p>
+        <h2 class="main-title" style="font-size:5rem; margin-bottom:80px;">Wellness Escapes</h2>
+
+        <div class="droplet-grid">
+
+            <!-- Tranquility Escape -->
+            <div class="droplet-card">
+                <div class="droplet-shape"></div>
+                <div class="droplet-glow"></div>
+                <div class="droplet-content">
+                    <h3>Tranquility Escape</h3>
+                    <div class="price">₹11,999</div>
+                    <ul class="reveal-list">
+                        <li>90-min Swedish Massage</li>
+                        <li>60-min Shirodhara Bliss</li>
+                        <li>Aroma Steam & Herbal Tea</li>
+                        <li>Guided Meditation</li>
+                    </ul>
+                    <a href="tel:+919876543210" class="btn-gold reveal-btn">Reserve Peace</a>
+                </div>
+            </div>
+
+            <!-- Purification Ritual (Most Popular) -->
+            <div class="droplet-card popular">
+                <div class="droplet-shape"></div>
+                <div class="droplet-glow"></div>
+                <!-- <div class="ribbon">Most Loved</div> -->
+                <div class="droplet-content">
+                    <h3>Purification Ritual</h3>
+                    <div class="price">₹14,999</div>
+                    <ul class="reveal-list">
+                        <li>120-min Abhyanga + Ubtan</li>
+                        <li>Detox Steam Therapy</li>
+                        <li>Lymphatic Drainage</li>
+                        <li>Ayurvedic Elixir</li>
+                    </ul>
+                    <a href="tel:+919876543210" class="btn-gold reveal-btn">Cleanse  Renew</a>
+                </div>
+            </div>
+
+
+            <!-- Amrita Immortality -->
+            <div class="droplet-card">
+                <div class="droplet-shape"></div>
+                <div class="droplet-glow"></div>
+                <div class="droplet-content">
+                    <h3>Amrita Immortality</h3>
+                    <div class="price">₹29,999</div>
+                    <ul class="reveal-list">
+                        <li>Full-Day Private Villa</li>
+                        <li>All Signature Therapies</li>
+                        <li>Rasayana Rejuvenation</li>
+                        <li>Gourmet Ayurvedic Feast</li>
+                    </ul>
+                    <a href="tel:+919876543210" class="btn-gold reveal-btn">Eternal Youth</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- CTA -->
+    <!-- ULTRA LUXURIOUS FINAL CTA -->
+<!-- FINAL COMPACT & PERFECTLY SPACED LUXURY CTA -->
+<section class="luxury-cta">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-particles"></div>
+    <div class="mandala"></div>
+
+    <div class="cta-content" data-aos="fade-up" data-aos-duration="1400">
+        <h2>
+            <span class="glow-text">Your Sanctuary</span>
+            <span class="glow-text accent-stroke">Awaits</span>
+        </h2>
+
+        <p class="cta-subtitle">
+            Only <span class="limited">7 private journeys available everyday </span>
+        </p>
+
+        <div class="cta-actions">
+            <a href="tel:+919876543210" class="btn-royal">
+                <span>Claim Your Ritual</span>
+                <i class="fas fa-crown"></i>
+            </a>
+            <!-- <p class="phone-display">
+                <i class="fas fa-phone-volume"></i> +91 98765 43210
+            </p> -->
+        </div>
+    </div>
+</section>
+
+    <!-- FULL LUXURY FOOTER -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="color:white; justify-content:flex-start; margin-bottom:25px; font-size:2.4rem;">
+                    <i class="fas fa-spa"></i> SERENITY
+                </div>
+                <p style="color:#bbb; max-width:340px; line-height:1.8;">
+                    India's premier luxury spa & wellness sanctuary offering authentic Ayurvedic and holistic therapies across 40+ cities.
+                </p>
+                <div class="social-icons" style="margin-top:30px;">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <p><a href="index.html" style="color:#aaa; text-decoration:none; display:block; margin:12px 0;">Home</a></p>
+                <p><a href="services.html" style="color:#aaa; text-decoration:none; display:block; margin:12px 0;">Services</a></p>
+                <p><a href="about.html" style="color:#aaa; text-decoration:none; display:block; margin:12px 0;">About Us</a></p>
+                <p><a href="index.html#locations" style="color:#aaa; text-decoration:none; display:block; margin:12px 0;">Locations</a></p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p style="margin:15px 0; color:#ccc;"><i class="fas fa-phone" style="color:var(--accent); width:24px;"></i> +91 98765 43210</p>
+                <p style="margin:15px 0; color:#ccc;"><i class="fas fa-envelope" style="color:var(--accent); width:24px;"></i> hello@serenityspa.in</p>
+                <p style="margin:15px 0; color:#ccc;"><i class="fas fa-map-marker-alt" style="color:var(--accent); width:24px;"></i> 40+ Locations Across India</p>
+            </div>
+            <div>
+                <h4>Hours</h4>
+                <p style="color:#ccc; margin:12px 0;">Mon–Fri: 10:00 – 21:00</p>
+                <p style="color:#ccc; margin:12px 0;">Saturday: 09:00 – 22:00</p>
+                <p style="color:#ccc; margin:12px 0;">Sunday: 10:00 – 20:00</p>
+            </div>
+        </div>
+        <!-- <div class="copyright">
+            © 2025 Serenity Sanctuary • Crafted with devotion in India • All Rights Reserved
+        </div> -->
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1400, once: true });
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+        });
+
+        const particlesContainer = document.getElementById('particles');
+        for(let i = 0; i < 70; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDelay = Math.random() * 20 + 's';
+            p.style.animationDuration = 15 + Math.random() * 20 + 's';
+            particlesContainer.appendChild(p);
+        }
+    </script>
+</body>
+</html>
